@@ -164,6 +164,8 @@ You can also write [Typst](https://typst.app) documents (`.typ`). Typst is not i
 - **Fonts of TeX by name**, as in `\setmainfont{TeX Gyre Termes}`
 - **Outline, tabs and a command palette** for long documents
 - **Autosave** while you type, and safe saving that never leaves half a file
+- **Local MCP integration:** connect an MCP-capable client to inspect a project and propose
+  approval-gated edits or compilation. [Set it up](#connect-an-mcp-client)
 - **Focus mode**, and full-screen presentation for slides
 - **Light and dark theme** with an animated switch
 
@@ -261,7 +263,11 @@ rustytex                 # show the welcome page
 rustytex paper.tex       # open and compile one document
 rustytex my-thesis/      # open a project folder
 rustytex --relay         # run a relay for working together
+rustytex --mcp           # serve MCP over stdio for a configured local client
 ```
+
+`--mcp` connects to an already-running rustyteX window; it does not open a project or start a
+network service.
 
 To use a different TeX installation, set the `TEXBIN` environment variable to the folder that
 contains `xelatex`.
@@ -346,8 +352,13 @@ project. Deleting or renaming a file is not passed on to the others.
 
 ## Privacy
 
-There is no account, no advertising and no tracking, and your documents stay on your computer. The app
-uses the internet only for this:
+There is no account, advertising or tracking. rustyteX keeps project files on your computer, except
+when you explicitly use features such as GitHub sync or sharing. If you enable MCP, the local client
+you configure can read supported project text and the active unsaved document. That client may send
+the content to a remote service according to its own settings and privacy policy; rustyteX does not
+control or verify that behavior. Edits and compilation still require approval in the app.
+
+The app itself uses the internet only for this:
 
 - When it starts, it asks GitHub for the number of the newest version. To switch that off, clear
   *Check for updates at startup* under *Help > About rustyteX*. Updates are only downloaded and
