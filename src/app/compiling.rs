@@ -278,6 +278,7 @@ impl App {
                 self.show_pdf(document, res.sync, ctx);
             }
         }
+        self.finish_mcp_compile(res.ok);
     }
 
     pub fn show_pdf(&mut self, document: Document, sync: Option<SyncTex>, ctx: &egui::Context) {

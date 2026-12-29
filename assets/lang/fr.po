@@ -257,6 +257,98 @@ msgstr "TeX n’est pas installé."
 msgid "Close"
 msgstr "Fermer"
 
+#: src/app/mcp.rs
+msgid "The local MCP connection is ready"
+msgstr "La connexion MCP locale est prête"
+
+#: src/app.rs src/app/mcp.rs
+msgid "Could not start the MCP connection: {reason}"
+msgstr "Impossible de démarrer la connexion MCP : {reason}"
+
+#: src/app/mcp.rs
+msgid "The local MCP connection is off"
+msgstr "La connexion MCP locale est désactivée"
+
+#: src/app/mcp.rs
+msgid "The local MCP connection stopped"
+msgstr "La connexion MCP locale s’est arrêtée"
+
+#: src/app/mcp.rs
+msgid "MCP integration"
+msgstr "Intégration MCP"
+
+#: src/app/mcp.rs
+msgid "Enable local MCP"
+msgstr "Activer MCP local"
+
+#: src/app/mcp.rs
+msgid "Local MCP server is enabled"
+msgstr "Le serveur MCP local est activé"
+
+#: src/app/mcp.rs
+msgid "Local MCP server is disabled"
+msgstr "Le serveur MCP local est désactivé"
+
+#: src/app/mcp.rs
+msgid "{count} active MCP requests"
+msgstr "{count} requêtes MCP actives"
+
+#: src/app/mcp.rs
+msgid "1 MCP request needs your approval"
+msgstr "Une demande MCP nécessite votre approbation"
+
+#: src/app/mcp.rs
+msgid "Active project: {name}"
+msgstr "Projet actif : {name}"
+
+#: src/app/mcp.rs
+msgid "Open a project to use project tools"
+msgstr "Ouvrez un projet pour utiliser ses outils"
+
+#: src/app/mcp.rs
+msgid "Configure your MCP client to launch rustyteX with --mcp"
+msgstr "Configurez votre client MCP pour lancer rustyteX avec --mcp"
+
+#: src/app/mcp.rs
+msgid "Copy configuration"
+msgstr "Copier la configuration"
+
+#: src/app/mcp.rs
+msgid "Replace the placeholder with your installed binary path. Configure each client separately."
+msgstr "Remplacez le chemin indicatif par celui du binaire installé. Configurez chaque client séparément."
+
+#: src/app/mcp.rs
+msgid "Edits and compilation always require approval in rustyteX."
+msgstr "Les modifications et la compilation nécessitent toujours votre approbation dans rustyteX."
+
+#: src/app/mcp.rs
+msgid "Local MCP request"
+msgstr "Demande MCP locale"
+
+#: src/app/mcp.rs
+msgid "Proposed edits from a local MCP client"
+msgstr "Modifications proposées par un client MCP local"
+
+#: src/app/mcp.rs
+msgid "File: {path}"
+msgstr "Fichier : {path}"
+
+#: src/app/mcp.rs
+msgid "A local MCP client requested compilation"
+msgstr "Un client MCP local demande une compilation"
+
+#: src/app/mcp.rs
+msgid "Compiling may run the TeX engine using this project's current settings."
+msgstr "La compilation peut lancer le moteur TeX avec les paramètres actuels de ce projet."
+
+#: src/app/mcp.rs
+msgid "Approve"
+msgstr "Approuver"
+
+#: src/app/mcp.rs
+msgid "Reject"
+msgstr "Refuser"
+
 #: src/app.rs
 msgid "Ready"
 msgstr "Prêt"
@@ -2904,6 +2996,14 @@ msgid "{count} problem"
 msgid_plural "{count} problems"
 msgstr[0] "{count} problème"
 msgstr[1] "{count} problèmes"
+
+#: src/view.rs
+msgid "Local MCP is enabled"
+msgstr "MCP local activé"
+
+#: src/view.rs
+msgid "Local MCP is disabled"
+msgstr "MCP local désactivé"
 
 #: src/view.rs
 msgid "Line {line}, column {column}"

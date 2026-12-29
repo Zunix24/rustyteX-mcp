@@ -256,6 +256,98 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#: src/app/mcp.rs
+msgid "The local MCP connection is ready"
+msgstr ""
+
+#: src/app.rs src/app/mcp.rs
+msgid "Could not start the MCP connection: {reason}"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "The local MCP connection is off"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "The local MCP connection stopped"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "MCP integration"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Enable local MCP"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Local MCP server is enabled"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Local MCP server is disabled"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "{count} active MCP requests"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "1 MCP request needs your approval"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Active project: {name}"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Open a project to use project tools"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Configure your MCP client to launch rustyteX with --mcp"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Copy configuration"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Replace the placeholder with your installed binary path. Configure each client separately."
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Edits and compilation always require approval in rustyteX."
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Local MCP request"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Proposed edits from a local MCP client"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "File: {path}"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "A local MCP client requested compilation"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Compiling may run the TeX engine using this project's current settings."
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Approve"
+msgstr ""
+
+#: src/app/mcp.rs
+msgid "Reject"
+msgstr ""
+
 #: src/app.rs
 msgid "Ready"
 msgstr ""
@@ -2903,6 +2995,14 @@ msgid "{count} problem"
 msgid_plural "{count} problems"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/view.rs
+msgid "Local MCP is enabled"
+msgstr ""
+
+#: src/view.rs
+msgid "Local MCP is disabled"
+msgstr ""
 
 #: src/view.rs
 msgid "Line {line}, column {column}"

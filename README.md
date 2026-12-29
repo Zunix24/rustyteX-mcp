@@ -268,6 +268,52 @@ contains `xelatex`.
 
 </details>
 
+### Connect an MCP client
+
+Builds that include this integration can expose the open project to a locally configured
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) client. MCP support is off by
+default. In rustyteX, click **MCP** in the bottom status bar and turn on **Enable local MCP**.
+That button also opens the connection status and client-setup options. rustyteX must stay open with
+a project loaded while you use project tools.
+
+Configure each MCP client separately. The exact settings screen or configuration file depends on
+the client and operating system; rustyteX does not install a universal agent hook or configure
+clients automatically. For clients that support launching a local MCP server over stdio, adapt this
+placeholder to your installed binary and the client's configuration format:
+
+```json
+{
+  "mcpServers": {
+    "rustytex": {
+      "command": "/absolute/path/to/rustytex",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+For example, Windows installations generally use the full path to `rustytex.exe`. Restart or refresh
+the MCP client after saving its configuration. This generic launch configuration is not a claim that
+every client has been tested; use the documentation for your chosen client to find its MCP settings.
+
+The child process uses **stdio only for MCP protocol messages** and connects to the GUI using an
+authenticated, loopback-only local channel. On Linux the endpoint information is stored with
+user-only file permissions; on Windows it is stored in the user's configuration folder. This is
+local IPC, not an Internet or LAN service. Other software running as the same user may be able to
+act with that user's access, so only configure MCP clients you trust.
+
+The available tools inspect project files, include unsaved text from the active editor, search the
+project, select a file, propose edits to the active document, and request a project compile. Every
+edit proposal shows a preview in rustyteX and requires your approval; compilation also requires
+approval because a TeX project can invoke programs through the existing compiler settings. There
+are no arbitrary shell, Git, package-install, or unrestricted file-write tools.
+
+To disconnect, click **MCP** in the bottom bar and untick **Enable local MCP**. If the client reports
+that no GUI is available, open rustyteX with a project and enable MCP there, then restart or reconnect
+the client's MCP server. If calls still fail, verify that the client launches the correct installed
+binary and that rustyteX remains open; startup or connection errors are written to stderr, not the
+stdio protocol stream.
+
 <details>
 <summary><b>Your data</b></summary>
 <br>

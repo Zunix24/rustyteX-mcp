@@ -86,12 +86,12 @@ impl App {
         }
         self.top_bar(ui, ctx);
         self.update_banner(ui);
+        self.status_bar(ui);
         if self.project.is_none() {
             self.welcome(ui, ctx);
             self.show_toast(ctx);
             return;
         }
-        self.status_bar(ui);
         self.file_panel(ui, ctx);
         self.pdf_panel(ui);
         self.bottom_panel(ui);
@@ -355,6 +355,22 @@ impl App {
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = 18.0;
+                    let mcp_color = if self.mcp_ipc.is_some() { ACCENT } else { p.muted };
+                    let mut mcp_label = LayoutJob::default();
+                    mcp_label.append(icon::LINK, 0.0, TextFormat { font_id: icon_font(12.0), color: mcp_color, ..Default::default() });
+                    mcp_label.append(
+                        " MCP",
+                        0.0,
+                        TextFormat { font_id: FontId::proportional(12.0), color: mcp_color, ..Default::default() },
+                    );
+                    let mcp = ui.add(egui::Button::new(mcp_label).frame(false)).on_hover_text(if self.mcp_ipc.is_some() {
+                        t!("Local MCP is enabled")
+                    } else {
+                        t!("Local MCP is disabled")
+                    });
+                    if mcp.clicked() {
+                        self.set_mcp_window(!self.mcp_config_open);
+                    }
                     if self.project.as_ref().is_some_and(|p| p.active.is_some()) {
                         let (line, column) = self.cursor;
                         let words = self.word_count(ui);

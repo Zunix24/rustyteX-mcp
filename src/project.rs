@@ -44,6 +44,8 @@ pub struct Config {
     pub spelling: Language,
     /// Of the app. Empty for the one of the computer.
     pub language: String,
+    /// Allow a locally configured MCP client to connect.
+    pub mcp_enabled: bool,
 }
 
 impl Default for Config {
@@ -60,6 +62,7 @@ impl Default for Config {
             relay: String::new(),
             spelling: Language::Auto,
             language: String::new(),
+            mcp_enabled: false,
         }
     }
 }
@@ -83,6 +86,7 @@ const NAME: &str = "name=";
 const RELAY: &str = "relay=";
 const SPELLING: &str = "spelling=";
 const LANGUAGE: &str = "language=";
+const MCP_ENABLED: &str = "mcp-enabled";
 
 pub fn config_path() -> Option<PathBuf> {
     if cfg!(windows) {
@@ -123,6 +127,7 @@ pub fn load_config() -> Config {
     cfg.check_updates = !text.lines().any(|l| l.trim() == NO_UPDATES);
     cfg.live_preview = !text.lines().any(|l| l.trim() == NO_LIVE_PREVIEW);
     cfg.visual = text.lines().any(|l| l.trim() == VISUAL);
+    cfg.mcp_enabled = text.lines().any(|l| l.trim() == MCP_ENABLED);
     let setting = |name: &str| text.lines().find_map(|l| l.strip_prefix(name)).unwrap_or("").trim().to_owned();
     cfg.name = setting(NAME);
     cfg.relay = setting(RELAY);
@@ -137,6 +142,7 @@ pub fn load_config() -> Config {
                 && *l != NO_UPDATES
                 && *l != NO_LIVE_PREVIEW
                 && *l != VISUAL
+                && *l != MCP_ENABLED
                 && !l.starts_with(NAME)
                 && !l.starts_with(RELAY)
                 && !l.starts_with(SPELLING)
@@ -175,6 +181,10 @@ pub fn save_config(cfg: &Config) {
     }
     if cfg.visual {
         out.push_str(VISUAL);
+        out.push('\n');
+    }
+    if cfg.mcp_enabled {
+        out.push_str(MCP_ENABLED);
         out.push('\n');
     }
     for (name, value) in [(NAME, &cfg.name), (RELAY, &cfg.relay)] {

@@ -4,6 +4,7 @@
 mod actions;
 mod compiling;
 mod dialogs;
+mod mcp;
 mod open_project;
 mod pages;
 
@@ -148,6 +149,12 @@ pub struct App {
     pub welcome_since: Instant,
     /// The user was told that the text cannot be saved, so closing again closes the window.
     pub warned: bool,
+    pub(crate) mcp_ipc: Option<mcp_ipc::McpIpc>,
+    pub(crate) mcp_requests: Option<Receiver<mcp_ipc::QueuedRequest>>,
+    pub(crate) mcp_pending: Option<mcp::PendingApproval>,
+    pub(crate) mcp_jobs: HashMap<String, mcp::CompileJob>,
+    pub(crate) mcp_active_job: Option<String>,
+    pub(crate) mcp_config_open: bool,
 }
 
 impl App {
@@ -158,6 +165,12 @@ impl App {
 
         let texbin = find_texbin();
         let tex_version = ask_tex_version(texbin.clone());
+        let mcp_start = if cfg.mcp_enabled { Some(mcp_ipc::McpIpc::start()) } else { None };
+        let (mcp_ipc, mcp_requests, mcp_error) = match mcp_start {
+            Some(Ok((server, requests))) => (Some(server), Some(requests), None),
+            Some(Err(error)) => (None, None, Some(error.to_string())),
+            None => (None, None, None),
+        };
 
         let mut app = Self {
             cfg,
@@ -239,7 +252,17 @@ impl App {
             // At the start the page is there at once, without the animation.
             welcome_since: Instant::now().checked_sub(Duration::from_secs(1)).unwrap_or_else(Instant::now),
             warned: false,
+            mcp_ipc,
+            mcp_requests,
+            mcp_pending: None,
+            mcp_jobs: HashMap::new(),
+            mcp_active_job: None,
+            mcp_config_open: false,
         };
+        if let Some(error) = mcp_error {
+            app.cfg.mcp_enabled = false;
+            app.toast(t!("Could not start the MCP connection: {reason}", reason = error), true);
+        }
         if app.cfg.check_updates {
             app.start_update_check(ctx);
         }
@@ -599,6 +622,7 @@ impl App {
 
     /// Forgets everything that belongs to the project that was open.
     pub fn reset_document(&mut self) {
+        self.abort_mcp_compile();
         self.picture = None;
         self.pictures = Default::default();
         self.small_pictures = visual::Images::small();
@@ -868,6 +892,7 @@ impl App {
         let ctx = ui.ctx().clone();
         self.check_closing(&ctx);
         self.shortcuts(&ctx);
+        self.poll_mcp(&ctx);
         self.poll_compile(&ctx);
         self.update_busy(&ctx);
         self.update_packages(&ctx);
@@ -906,6 +931,7 @@ impl App {
         self.command_palette(&ctx);
         self.dialogs(&ctx);
         self.about_window(&ctx);
+        self.mcp_window(&ctx);
     }
 }
 
@@ -922,6 +948,8 @@ impl eframe::App for App {
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.save_active();
         save_config(&self.cfg);
+        self.mcp_ipc.take();
+        self.mcp_requests.take();
         // Leaves no program behind, and no files that are not used again.
         self.compile_stop.request();
         drop(std::mem::replace(&mut *self.build.lock().unwrap_or_else(|e| e.into_inner()), compile::BuildFolder::new()));

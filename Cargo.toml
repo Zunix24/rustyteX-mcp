@@ -22,8 +22,13 @@ operational-transform = "0.6"
 rfd = "0.18"
 # Already in Cargo.lock via snow; verifies downloaded updates against SHA256SUMS.txt.
 sha2 = { version = "0.11", default-features = false }
+rmcp = { version = "3.17", default-features = false, features = ["macros", "server", "transport-io"] }
+schemars = "1.2.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
 snow = "0.10"
 spellbook = "0.4.2"
+tokio = { version = "1.55", features = ["macros", "rt-multi-thread"] }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(windows)'.dependencies]

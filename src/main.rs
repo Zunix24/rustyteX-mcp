@@ -22,6 +22,8 @@ mod images;
 mod kept;
 mod latex;
 mod math;
+mod mcp;
+mod mcp_ipc;
 mod packages;
 mod pdf;
 mod pictures;
@@ -88,6 +90,13 @@ fn main() {
         println!("rustyteX {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+    if args.iter().any(|a| a == "--mcp") {
+        if let Err(error) = mcp::run_stdio() {
+            eprintln!("rustyteX MCP: {error}");
+            std::process::exit(1);
+        }
+        return;
+    }
     if let Some(at) = args.iter().position(|a| a == "--relay") {
         if let Err(e) = collab::run_relay(args.get(at + 1).map(String::as_str)) {
             eprintln!("{e}");
@@ -99,6 +108,7 @@ fn main() {
         println!("rustyteX {} — native offline LaTeX editor", env!("CARGO_PKG_VERSION"));
         println!();
         println!("Usage: rustytex [FILE.tex | PROJECT_FOLDER] [--version] [--help]");
+        println!("       rustytex --mcp                    serve MCP over stdio for a running GUI");
         println!("       rustytex --relay [ADDRESS:PORT]   connect people who work together over the internet");
         println!();
         println!("Environment variables:");
